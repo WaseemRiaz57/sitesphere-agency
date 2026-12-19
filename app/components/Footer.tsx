@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { CONTACT_EMAIL, navLinks, whatsappHref } from "@/app/lib/site";
+import { CONTACT_EMAIL, navLinks, socialLinks, whatsappHref } from "@/app/lib/site";
 
 export default function Footer() {
   return (
@@ -31,6 +31,17 @@ export default function Footer() {
             >
               WhatsApp
             </a>
+            {socialLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noreferrer"
+                className="transition-colors hover:text-paper"
+              >
+                {link.label}
+              </a>
+            ))}
           </nav>
         </div>
 
