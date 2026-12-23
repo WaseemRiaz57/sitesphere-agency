@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Menu, MessageCircle } from "lucide-react";
 import { cn } from "@/app/lib/utils";
 import { navLinks, whatsappHref } from "@/app/lib/site";
@@ -38,7 +39,7 @@ export default function Navbar() {
         aria-label="Primary"
         className="mx-auto flex h-[4.5rem] max-w-[76rem] items-center justify-between px-4 sm:px-6 lg:px-8"
       >
-        <a href="#top" className="flex items-center" aria-label="SiteSphere home">
+        <Link href="/" className="flex items-center" aria-label="SiteSphere home">
           {/* The logo artwork is white, so it is inverted to ink for the light surface. */}
           <Image
             src="/logo-mark.png"
@@ -48,7 +49,7 @@ export default function Navbar() {
             priority
             className="h-7 w-auto invert sm:h-8"
           />
-        </a>
+        </Link>
 
         <ul className="hidden items-center gap-1 lg:flex">
           {navLinks.map((link) => (
@@ -64,10 +65,10 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <LinkButton href="#contact" className="hidden sm:inline-flex">
+          <LinkButton href="/#contact" className="hidden sm:inline-flex">
             Book a strategy call
           </LinkButton>
-          <LinkButton href="#contact" className="h-10 px-4 text-sm sm:hidden">
+          <LinkButton href="/#contact" className="h-10 px-4 text-sm sm:hidden">
             Book a call
           </LinkButton>
 
@@ -99,7 +100,7 @@ export default function Navbar() {
               </ul>
               <div className="mt-auto flex flex-col gap-3">
                 <SheetClose asChild>
-                  <LinkButton href="#contact" size="lg">
+                  <LinkButton href="/#contact" size="lg">
                     Book a strategy call
                   </LinkButton>
                 </SheetClose>

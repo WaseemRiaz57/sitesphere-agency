@@ -301,6 +301,34 @@ export default function Services() {
             </AccordionPrimitive.Item>
           ))}
         </Accordion>
+
+        <p className="mt-12 text-ink-soft">
+          Read more about{" "}
+          <a href="/services/website-design" className="font-semibold text-cobalt underline decoration-cobalt/30 underline-offset-4 transition-colors hover:decoration-cobalt">
+            website design
+          </a>
+          ,{" "}
+          <a href="/services/local-seo" className="font-semibold text-cobalt underline decoration-cobalt/30 underline-offset-4 transition-colors hover:decoration-cobalt">
+            local SEO
+          </a>
+          ,{" "}
+          <a href="/services/google-business-profile" className="font-semibold text-cobalt underline decoration-cobalt/30 underline-offset-4 transition-colors hover:decoration-cobalt">
+            Google Business Profile management
+          </a>
+          ,{" "}
+          <a href="/services/custom-business-systems" className="font-semibold text-cobalt underline decoration-cobalt/30 underline-offset-4 transition-colors hover:decoration-cobalt">
+            custom business systems
+          </a>{" "}
+          and{" "}
+          <a href="/services/ugc-ads" className="font-semibold text-cobalt underline decoration-cobalt/30 underline-offset-4 transition-colors hover:decoration-cobalt">
+            UGC video ads
+          </a>
+          , or see examples in our{" "}
+          <a href="/portfolio" className="font-semibold text-cobalt underline decoration-cobalt/30 underline-offset-4 transition-colors hover:decoration-cobalt">
+            portfolio
+          </a>
+          .
+        </p>
       </div>
     </section>
   );

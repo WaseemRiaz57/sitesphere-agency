@@ -1,5 +1,11 @@
 import Image from "next/image";
-import { CONTACT_EMAIL, navLinks, socialLinks, whatsappHref } from "@/app/lib/site";
+import {
+  CONTACT_EMAIL,
+  navLinks,
+  serviceLinks,
+  socialLinks,
+  whatsappHref,
+} from "@/app/lib/site";
 
 export default function Footer() {
   return (
@@ -16,6 +22,11 @@ export default function Footer() {
 
           <nav aria-label="Footer" className="grid grid-cols-2 gap-x-16 gap-y-3 text-paper/70 sm:grid-cols-3">
             {navLinks.map((link) => (
+              <a key={link.href} href={link.href} className="transition-colors hover:text-paper">
+                {link.label}
+              </a>
+            ))}
+            {serviceLinks.map((link) => (
               <a key={link.href} href={link.href} className="transition-colors hover:text-paper">
                 {link.label}
               </a>
