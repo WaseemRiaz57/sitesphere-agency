@@ -16,10 +16,20 @@ export function whatsappHref(message: string) {
 }
 
 export const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "UGC ads", href: "#ugc" },
-  { label: "Industries", href: "#industries" },
-  { label: "Process", href: "#process" },
-  { label: "FAQ", href: "#faq" },
+  { label: "About", href: "/#about" },
+  { label: "Services", href: "/#services" },
+  { label: "UGC ads", href: "/#ugc" },
+  { label: "Industries", href: "/#industries" },
+  { label: "Process", href: "/#process" },
+  { label: "Portfolio", href: "/portfolio" },
+  { label: "FAQ", href: "/#faq" },
+];
+
+export const serviceLinks = [
+  { label: "All services", href: "/services" },
+  { label: "Website design", href: "/services/website-design" },
+  { label: "Local SEO", href: "/services/local-seo" },
+  { label: "Google Business Profile", href: "/services/google-business-profile" },
+  { label: "Custom business systems", href: "/services/custom-business-systems" },
+  { label: "UGC ads", href: "/services/ugc-ads" },
 ];
