@@ -4,7 +4,7 @@ export const CONTACT_EMAIL = "hello@sitesphere.tech";
 // They stay out of the footer and schema while empty, so no invented
 // profile is ever linked.
 export const INSTAGRAM_URL = "https://www.instagram.com/sitesphere.me/";
-export const FACEBOOK_URL = "";
+export const FACEBOOK_URL = "https://www.facebook.com/sitesphere.me/";
 
 export const socialLinks = [
   { label: "Instagram", href: INSTAGRAM_URL },
