@@ -13,9 +13,11 @@ type Concept = {
   caption: string;
   creator: string;
   tone: string;
+  video: string;
+  poster: string;
 };
 
-// Example ad concepts, shown as phone mockups. Illustrative, not client work.
+// Sample UGC ads produced by SiteSphere. Illustrative, not client work.
 const concepts: Concept[] = [
   {
     format: "First visit",
@@ -23,6 +25,8 @@ const concepts: Concept[] = [
     caption: "No lecture, no upsell. Booked my cleaning on WhatsApp in a minute.",
     creator: "@sana.everyday",
     tone: "from-[#1d3b8f] to-[#0b1a2e]",
+    video: "/ugc/dentist.mp4",
+    poster: "/ugc/dentist.jpg",
   },
   {
     format: "Taste test",
@@ -30,6 +34,8 @@ const concepts: Concept[] = [
     caption: "Rating it honestly. Spice level, rice, portion size. Watch till the end.",
     creator: "@hamza.eats",
     tone: "from-[#8a4b12] to-[#2a1606]",
+    video: "/ugc/biryani.mp4",
+    poster: "/ugc/biryani.jpg",
   },
   {
     format: "Before / after",
@@ -37,6 +43,8 @@ const concepts: Concept[] = [
     caption: "Called, they came the same day, explained the fault. Cold air by evening.",
     creator: "@the.malik.home",
     tone: "from-[#1f5f5b] to-[#0a2221]",
+    video: "/ugc/ac.mp4",
+    poster: "/ugc/ac.jpg",
   },
 ];
 
@@ -56,7 +64,7 @@ const steps = [
   "We run the ads, test hooks and scale what brings in customers",
 ];
 
-function Phone({ concept, featured }: { concept: Concept; featured: boolean }) {
+function Phone({ concept, featured, soundOn }: { concept: Concept; featured: boolean; soundOn: boolean }) {
   return (
     <div
       className={cn(
@@ -64,12 +72,18 @@ function Phone({ concept, featured }: { concept: Concept; featured: boolean }) {
         concept.tone
       )}
     >
-      {/* Light shapes standing in for phone-shot footage */}
-      <div aria-hidden="true" className="absolute inset-0">
-        <div className="absolute -top-10 -left-10 size-48 rounded-full bg-paper/10 blur-2xl" />
-        <div className="absolute right-[-30%] bottom-[18%] size-56 rounded-full bg-marigold/15 blur-3xl" />
-        <div className="absolute inset-x-[22%] top-[30%] bottom-[30%] rounded-[40%] bg-paper/10" />
-      </div>
+      <video
+        className="absolute inset-0 h-full w-full object-cover"
+        src={concept.video}
+        poster={concept.poster}
+        autoPlay
+        loop
+        playsInline
+        muted={!featured || !soundOn}
+        preload="metadata"
+        aria-label={`Sample UGC ad: ${concept.hook}`}
+      />
+      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10" />
 
       <div className="absolute inset-x-0 top-0 flex items-center justify-between p-3 text-[0.6875rem] text-paper/80">
         <span className="rounded-full bg-black/25 px-2 py-0.5 backdrop-blur-sm">{concept.format}</span>
@@ -114,6 +128,7 @@ function Phone({ concept, featured }: { concept: Concept; featured: boolean }) {
 
 export default function Ugc() {
   const [featured, setFeatured] = useState(1);
+  const [soundOn, setSoundOn] = useState(false);
   const reduceMotion = useReducedMotion();
 
   return (
@@ -143,21 +158,21 @@ export default function Ugc() {
               <motion.button
                 key={concept.creator}
                 type="button"
-                onClick={() => setFeatured(i)}
+                onClick={() => { if (i === featured) { setSoundOn((v) => !v); } else { setFeatured(i); setSoundOn(true); } }}
                 aria-pressed={isFeatured}
                 aria-label={`Example UGC ad: ${concept.format}. ${concept.hook}`}
                 animate={reduceMotion ? undefined : { scale: isFeatured ? 1 : 0.9, opacity: isFeatured ? 1 : 0.75 }}
                 transition={{ type: "spring", stiffness: 220, damping: 26 }}
                 className="block w-[70%] shrink-0 snap-center rounded-[28px] text-left sm:w-full"
               >
-                <Phone concept={concept} featured={isFeatured} />
+                <Phone concept={concept} featured={isFeatured} soundOn={soundOn} />
               </motion.button>
             );
           })}
         </div>
         <p className="mt-6 text-center text-sm text-ink-faint">
-          Example ad concepts. <span className="sm:hidden">Swipe and tap</span>
-          <span className="hidden sm:inline">Tap</span> one to play it.
+          Sample ads by SiteSphere. <span className="sm:hidden">Swipe and tap</span>
+          <span className="hidden sm:inline">Tap</span> one for sound.
         </p>
 
         <div className="mt-20 grid grid-cols-1 gap-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-20">
