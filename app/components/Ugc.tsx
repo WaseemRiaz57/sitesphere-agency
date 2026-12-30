@@ -21,7 +21,7 @@ type Concept = {
 const concepts: Concept[] = [
   {
     format: "First visit",
-    hook: "POV: you finally found a dentist who explains everything",
+    hook: "Finally, a dentist who explains everything",
     caption: "No lecture, no upsell. Booked my cleaning on WhatsApp in a minute.",
     creator: "@sana.everyday",
     tone: "from-[#1d3b8f] to-[#0b1a2e]",
