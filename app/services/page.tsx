@@ -47,6 +47,11 @@ export default function ServicesPage() {
       position: i + 1,
       name: service.name,
       url: `https://www.sitesphere.me/services/${service.slug}`,
+      item: {
+        "@type": "Service",
+        name: service.name,
+        url: `https://www.sitesphere.me/services/${service.slug}`,
+      },
     })),
   };
 
