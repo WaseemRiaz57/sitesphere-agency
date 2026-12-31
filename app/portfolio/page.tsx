@@ -94,6 +94,11 @@ export default function PortfolioPage() {
         position: i + 1,
         name: item.name,
         url: item.href,
+        item: {
+          "@type": "CreativeWork",
+          name: item.name,
+          url: item.href,
+        },
       })),
   };
 
